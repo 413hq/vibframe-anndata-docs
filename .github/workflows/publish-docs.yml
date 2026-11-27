@@ -28,7 +28,10 @@ concurrency:
 
 jobs:
   publish:
-    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on:
+      group: public-ci
+      labels: [self-hosted, Linux, X64, public-ci]
     timeout-minutes: 20
 
     steps:

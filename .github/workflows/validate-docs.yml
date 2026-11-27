@@ -10,13 +10,7 @@ on:
       - "docs-version.txt"
       - ".github/workflows/validate-docs.yml"
       - ".github/workflows/publish-docs.yml"
-  pull_request:
-    paths:
-      - "docs/**"
-      - "mkdocs.yml"
-      - "requirements.txt"
-      - "docs-version.txt"
-      - ".github/workflows/**"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -27,7 +21,10 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on:
+      group: public-ci
+      labels: [self-hosted, Linux, X64, public-ci]
     timeout-minutes: 15
 
     steps:
